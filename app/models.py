@@ -37,7 +37,7 @@ class Class(Base):
     created_at: Mapped[datetime] = mapped_column(TIMESTAMP(timezone=True), server_default=func.now())
 
     instructor: Mapped["User"] = relationship()
-    enrollments: Mapped[list["ClassEnrollment"]] = relationship(back_populates="class_")
+    enrollments: Mapped[list["ClassEnrollment"]] = relationship(back_populates="class_", passive_deletes=True)
     projects: Mapped[list["Project"]] = relationship(back_populates="class_")
 
 

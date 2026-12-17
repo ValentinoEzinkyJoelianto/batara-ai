@@ -7,6 +7,7 @@ Akun uji memakai pola loadtest001@example.com ... loadtest0NN@example.com
 (NN = POOL). Dibuat otomatis saat pertama dipakai, jadi mudah dibersihkan lewat SQL.
 """
 import random
+import rawlog
 
 from locust import HttpUser, between, task
 
@@ -28,7 +29,7 @@ WORKSPACE = {
                         'next': {'block': {'type': 'arduino_delay', 'inputs': {'MS': {'block': {'type': 'math_number', 'fields': {'NUM': 500}}}}}},
                     }}},
                 }},
-            }},
+            }}, 
         }],
     },
     '__circuit': {'parts': [], 'wires': []},

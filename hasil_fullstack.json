@@ -1,0 +1,498 @@
+[
+ {
+  "kode": "A01",
+  "fitur": "Akun",
+  "uji": "Registrasi siswa baru",
+  "harapan": "201, peran student, kata sandi tidak muncul di respons",
+  "observasi": "201, role=student",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A02",
+  "fitur": "Akun",
+  "uji": "Registrasi dengan email yang sudah terdaftar",
+  "harapan": "400",
+  "observasi": "400",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A03",
+  "fitur": "Akun",
+  "uji": "Login dengan kata sandi benar",
+  "harapan": "200 dan memberi token JWT",
+  "observasi": "200, token=ada",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A04",
+  "fitur": "Akun",
+  "uji": "Login dengan kata sandi salah",
+  "harapan": "401 tanpa token",
+  "observasi": "401",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A05",
+  "fitur": "Akun",
+  "uji": "GET /auth/me dengan token",
+  "harapan": "200 dan data pengguna yang login",
+  "observasi": "200 uji.siswa.a.1797503663@example.com",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A06",
+  "fitur": "Akun",
+  "uji": "GET /auth/me tanpa token",
+  "harapan": "401",
+  "observasi": "401",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A07",
+  "fitur": "Akun",
+  "uji": "Kata sandi di basis data",
+  "harapan": "tersimpan sebagai hash bcrypt, bukan teks asli",
+  "observasi": "awalan $2b$, panjang 60",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A08",
+  "fitur": "Akun",
+  "uji": "Akun baru berperan student di basis data",
+  "harapan": "kolom role bernilai student",
+  "observasi": "student",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A09",
+  "fitur": "Proyek",
+  "uji": "Siswa membuat proyek",
+  "harapan": "201 dan satu baris di tabel projects milik siswa tersebut",
+  "observasi": "201, pemilik sesuai=True",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A10",
+  "fitur": "Proyek",
+  "uji": "Simpan susunan blok, rangkaian simulator, dan kode, lalu muat ulang",
+  "harapan": "data yang dimuat dan data di tabel sama dengan yang dikirim, termasuk kunci __circuit",
+  "observasi": "PUT 200; GET sama=True; tabel sama=True",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A11",
+  "fitur": "Proyek",
+  "uji": "Siswa lain membuka proyek milik siswa A",
+  "harapan": "403",
+  "observasi": "403",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A12",
+  "fitur": "Proyek",
+  "uji": "Siswa lain mengubah proyek milik siswa A",
+  "harapan": "403 dan judul di tabel tidak berubah",
+  "observasi": "403, judul='Kedip LED'",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A13",
+  "fitur": "Proyek",
+  "uji": "Siswa lain menghapus proyek milik siswa A",
+  "harapan": "403 dan baris di tabel masih ada",
+  "observasi": "403, baris=1",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A14",
+  "fitur": "Proyek",
+  "uji": "Daftar proyek milik siswa B",
+  "harapan": "200 dan kosong (tidak memuat proyek siswa A)",
+  "observasi": "200, jumlah=0",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A15",
+  "fitur": "Kelas",
+  "uji": "Siswa membuat kelas",
+  "harapan": "403",
+  "observasi": "403",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A16",
+  "fitur": "Kelas",
+  "uji": "Instruktur membuat kelas",
+  "harapan": "201 dan satu baris di tabel classes milik instruktur",
+  "observasi": "201, pemilik sesuai=True",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A17",
+  "fitur": "Kelas",
+  "uji": "Instruktur mendaftarkan siswa lewat email",
+  "harapan": "201 dan satu baris di tabel class_enrollments",
+  "observasi": "201, baris=1",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A18",
+  "fitur": "Kelas",
+  "uji": "Mendaftarkan siswa yang sama dua kali",
+  "harapan": "400 (ditolak batasan UNIQUE) dan baris tetap satu",
+  "observasi": "400, baris=1",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A19",
+  "fitur": "Kelas",
+  "uji": "Mendaftarkan email yang tidak terdaftar",
+  "harapan": "404",
+  "observasi": "404",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A20",
+  "fitur": "Kelas",
+  "uji": "Siswa mencoba mendaftarkan siswa lain",
+  "harapan": "403",
+  "observasi": "403",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A21",
+  "fitur": "Kelas",
+  "uji": "Siswa A melihat kelas yang diikuti",
+  "harapan": "200 dan memuat kelas tersebut",
+  "observasi": "200, kelas=['Robotika 7A']",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A22",
+  "fitur": "Pengumpulan",
+  "uji": "Siswa terdaftar mengumpulkan proyek ke kelas",
+  "harapan": "200 dan class_id di tabel projects terisi",
+  "observasi": "200, class_id sama=True",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A23",
+  "fitur": "Pengumpulan",
+  "uji": "Siswa yang tidak terdaftar mengumpulkan proyek ke kelas",
+  "harapan": "403 dan class_id tetap kosong",
+  "observasi": "403, class_id=None",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A24",
+  "fitur": "Kelas",
+  "uji": "Instruktur melihat daftar proyek dan daftar siswa kelasnya",
+  "harapan": "200, memuat proyek siswa A dan siswa A",
+  "observasi": "200 proyek=1; 200 siswa=1",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A25",
+  "fitur": "Kelas",
+  "uji": "Siswa melihat daftar siswa kelas",
+  "harapan": "403",
+  "observasi": "403",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A26",
+  "fitur": "Pengumpulan",
+  "uji": "Instruktur membuka proyek siswa yang dikumpulkan ke kelasnya",
+  "harapan": "200",
+  "observasi": "200",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A27",
+  "fitur": "Penilaian",
+  "uji": "Siswa memberi penilaian pada proyeknya sendiri",
+  "harapan": "403 dan tidak ada baris di instructor_reviews",
+  "observasi": "403, baris=0",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A28",
+  "fitur": "Penilaian",
+  "uji": "Instruktur memberi penilaian dua kali pada proyek yang dikumpulkan",
+  "harapan": "201 dan 201; dua baris di instructor_reviews",
+  "observasi": "201, 201, baris=2",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A29",
+  "fitur": "Penilaian",
+  "uji": "Siswa pemilik membaca riwayat penilaian",
+  "harapan": "200, dua entri, yang terbaru (approved) di urutan pertama",
+  "observasi": "200, ['approved', 'needs_revision']",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A30",
+  "fitur": "Penilaian",
+  "uji": "Siswa lain membaca riwayat penilaian proyek siswa A",
+  "harapan": "ditolak (403)",
+  "observasi": "403",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A31",
+  "fitur": "Penilaian",
+  "uji": "Instruktur menilai proyek yang tidak dikumpulkan ke kelasnya",
+  "harapan": "403 dan tidak ada baris baru",
+  "observasi": "403, baris=0",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A32",
+  "fitur": "Galeri",
+  "uji": "Proyek yang belum diterbitkan",
+  "harapan": "tidak muncul di galeri",
+  "observasi": "ada di galeri=False",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A33",
+  "fitur": "Galeri",
+  "uji": "Menyukai proyek yang belum diterbitkan",
+  "harapan": "ditolak (404) dan tidak ada baris di gallery_likes",
+  "observasi": "404, baris=0",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A34",
+  "fitur": "Galeri",
+  "uji": "Menerbitkan proyek lalu membuka galeri",
+  "harapan": "200, proyek muncul dengan nama pembuat Siswa A",
+  "observasi": "200, nama=Siswa A",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A35",
+  "fitur": "Galeri",
+  "uji": "Menyukai proyek terbitan dua kali oleh pengguna yang sama",
+  "harapan": "204 keduanya; jumlah suka tetap 1; satu baris di tabel",
+  "observasi": "204, 204, jumlah=1, baris=1",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A36",
+  "fitur": "Galeri",
+  "uji": "Membatalkan suka",
+  "harapan": "204 dan jumlah suka 0",
+  "observasi": "204, jumlah=0",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A37",
+  "fitur": "Forum",
+  "uji": "Membuka daftar topik tanpa token",
+  "harapan": "401",
+  "observasi": "401",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A38",
+  "fitur": "Forum",
+  "uji": "Membuat topik yang dikaitkan ke proyek",
+  "harapan": "201 dan satu baris di forum_threads dengan project_id sesuai",
+  "observasi": "201, project_id sesuai=True",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A39",
+  "fitur": "Forum",
+  "uji": "Membuat topik yang dikaitkan ke proyek yang tidak ada",
+  "harapan": "404",
+  "observasi": "404",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A40",
+  "fitur": "Forum",
+  "uji": "Siswa B membalas topik siswa A",
+  "harapan": "201; satu baris di forum_posts; daftar topik menampilkan 1 balasan dan penulis benar",
+  "observasi": "201, baris=1, post_count=1, penulis=Siswa A",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A41",
+  "fitur": "Penghapusan",
+  "uji": "Pemilik menghapus proyek yang punya penilaian dan suka",
+  "harapan": "204; penilaian dan suka ikut terhapus (0 dan 0)",
+  "observasi": "204, penilaian=0, suka=0",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A42",
+  "fitur": "Penghapusan",
+  "uji": "Topik forum yang dikaitkan ke proyek yang dihapus",
+  "harapan": "topik tetap ada dan project_id menjadi NULL",
+  "observasi": "topik=1, project_id=None",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A43",
+  "fitur": "Penghapusan",
+  "uji": "Instruktur menghapus kelas yang masih berisi siswa dan proyek",
+  "harapan": "204; pendaftaran ikut terhapus; proyek tetap ada dengan class_id NULL",
+  "observasi": "204, pendaftaran=0, proyek=1, class_id=None",
+  "status": "Lolos"
+ },
+ {
+  "kode": "A44",
+  "fitur": "Penilaian",
+  "uji": "TEMUAN: pemilik mengubah proyek setelah instruktur menyatakan approved",
+  "harapan": "belum ada aturan penguncian pada kode; perilaku saat ini dicatat",
+  "observasi": "200; proyek yang sudah approved masih dapat diubah",
+  "status": "Temuan"
+ },
+ {
+  "kode": "U01",
+  "fitur": "Akun",
+  "uji": "Registrasi lewat formulir (nama, email, kata sandi, konfirmasi)",
+  "harapan": "pesan 'Registered!' tampil dan satu baris di tabel users dengan peran student",
+  "observasi": "pesan tampil, role di tabel=student",
+  "status": "Lolos"
+ },
+ {
+  "kode": "U02",
+  "fitur": "Akun",
+  "uji": "Registrasi dengan konfirmasi kata sandi yang berbeda",
+  "harapan": "pesan 'Passwords do not match.' tampil dan tidak ada baris baru di tabel users",
+  "observasi": "pesan tampil, baris=0",
+  "status": "Lolos"
+ },
+ {
+  "kode": "U03",
+  "fitur": "Akun",
+  "uji": "Login lewat formulir dengan akun yang benar",
+  "harapan": "POST /auth/login 200, halaman 'Your Projects' tampil, token ada di sessionStorage dan tidak di localStorage",
+  "observasi": "200, sessionStorage=ada, localStorage=kosong",
+  "status": "Lolos"
+ },
+ {
+  "kode": "U04",
+  "fitur": "Akun",
+  "uji": "Login lewat formulir dengan kata sandi salah",
+  "harapan": "POST /auth/login 401, pesan galat tampil, tetap di halaman login, tidak ada token",
+  "observasi": "401, token=kosong",
+  "status": "Lolos"
+ },
+ {
+  "kode": "U05",
+  "fitur": "Proyek",
+  "uji": "Membuat proyek baru dari antarmuka (tombol '+ New project')",
+  "harapan": "POST /projects/ 201, kartu proyek muncul di daftar, satu baris di tabel projects milik siswa",
+  "observasi": "201, baris=1",
+  "status": "Lolos"
+ },
+ {
+  "kode": "U06",
+  "fitur": "Editor blok",
+  "uji": "Membuka proyek berisi lima blok kedip LED",
+  "harapan": "blok dari basis data tampil di kanvas dan panel kode memuat lima baris Python berurutan",
+  "observasi": "urutan benar=True, elemen blok=7",
+  "status": "Lolos"
+ },
+ {
+  "kode": "U07",
+  "fitur": "Simulator",
+  "uji": "Memilih contoh rangkaian 'LED berkedip' lalu menekan Run",
+  "harapan": "LED menyala lalu padam sesuai program; tidak ada permintaan jaringan ke server saat program berjalan",
+  "observasi": "LED menyala lalu padam; permintaan ke server saat Run=0",
+  "status": "Lolos"
+ },
+ {
+  "kode": "U08",
+  "fitur": "Proyek",
+  "uji": "Menekan Save setelah memilih rangkaian",
+  "harapan": "PUT /projects/{id} 200; kode dan rangkaian (LED, resistor) tersimpan di tabel projects",
+  "observasi": "200, kode tersimpan benar=True, komponen=['arduino', 'led', 'resistor']",
+  "status": "Lolos"
+ },
+ {
+  "kode": "U09",
+  "fitur": "Proyek",
+  "uji": "Memuat ulang halaman lalu membuka proyek yang sama",
+  "harapan": "tetap masuk (sesi sama), kode sama dengan sebelumnya, LED dan resistor muncul kembali di simulator",
+  "observasi": "kode sama=True, LED=1",
+  "status": "Lolos"
+ },
+ {
+  "kode": "U10",
+  "fitur": "Akun",
+  "uji": "Membuka sistem di tab baru tanpa sesi (mensimulasikan tab ditutup lalu dibuka lagi)",
+  "harapan": "halaman login tampil, tidak otomatis masuk",
+  "observasi": "halaman login tampil",
+  "status": "Lolos"
+ },
+ {
+  "kode": "U11",
+  "fitur": "Kelas",
+  "uji": "Instruktur membuat kelas lalu mendaftarkan siswa lewat email di dasbor",
+  "harapan": "kelas muncul di daftar; pesan 'Enrolled successfully.'; baris di tabel classes dan class_enrollments",
+  "observasi": "kelas=1, pendaftaran=1",
+  "status": "Lolos"
+ },
+ {
+  "kode": "U12",
+  "fitur": "Pengumpulan",
+  "uji": "Siswa memilih kelas pada 'Submit to class'",
+  "harapan": "PUT /projects/{id} 200 dan class_id di tabel projects terisi; lencana 'In a class' tampil di daftar",
+  "observasi": "200, class_id terisi=True",
+  "status": "Lolos"
+ },
+ {
+  "kode": "U13",
+  "fitur": "Penilaian",
+  "uji": "Instruktur membuka proyek siswa dari kelas, melihat kode, lalu mengirim review needs_revision",
+  "harapan": "kode siswa tampil; pesan 'Review submitted.'; satu baris di instructor_reviews dengan status dan komentar sesuai",
+  "observasi": "[('needs_revision', 'Tambahkan resistor 220 ohm')]",
+  "status": "Lolos"
+ },
+ {
+  "kode": "U14",
+  "fitur": "Penilaian",
+  "uji": "Siswa membuka proyeknya setelah dinilai",
+  "harapan": "bagian 'Instructor feedback' menampilkan status needs_revision dan komentar instruktur",
+  "observasi": "status dan komentar tampil",
+  "status": "Lolos"
+ },
+ {
+  "kode": "U15",
+  "fitur": "Galeri",
+  "uji": "Siswa menerbitkan proyek ke galeri; siswa lain menyukainya",
+  "harapan": "PUT 200 dan is_published true; di galeri tombol suka berubah menjadi '♥ 1'; satu baris di gallery_likes",
+  "observasi": "200, terbit=True, suka=1",
+  "status": "Lolos"
+ },
+ {
+  "kode": "U16",
+  "fitur": "Forum",
+  "uji": "Siswa membuat topik forum, siswa lain membalasnya",
+  "harapan": "topik tampil di daftar; balasan tampil di topik; baris di forum_threads dan forum_posts dengan penulis benar",
+  "observasi": "topik=1, balasan oleh=[('uji.ui.teman.1797503663@example.com',)]",
+  "status": "Lolos"
+ },
+ {
+  "kode": "U17",
+  "fitur": "Peran pengguna",
+  "uji": "Tombol 'Instructor Dashboard' pada beranda",
+  "harapan": "tidak tampil untuk siswa, tampil untuk instruktur",
+  "observasi": "tombol untuk siswa=0, untuk instruktur=1",
+  "status": "Lolos"
+ },
+ {
+  "kode": "U18",
+  "fitur": "Proyek",
+  "uji": "Siswa menghapus proyek lewat tombol Delete (dengan dialog konfirmasi)",
+  "harapan": "kartu hilang dari daftar; baris di projects hilang; penilaian dan suka proyek itu ikut terhapus",
+  "observasi": "204, proyek=0, penilaian=0, suka=0",
+  "status": "Lolos"
+ }
+]
